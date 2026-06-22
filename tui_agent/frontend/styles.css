@@ -1,0 +1,193 @@
+/* Theme Colors & Styling Rules matching OpenCode */
+
+Screen {
+    background: #13141c;
+    color: #a9b1d6;
+}
+
+Header {
+    display: none;
+}
+
+Footer {
+    display: none;
+}
+
+/* Home Screen Layout */
+#home-screen {
+    align: center middle;
+    height: 100%;
+}
+
+#home-container {
+    width: 90;
+    height: auto;
+    align: center middle;
+}
+
+#logo-view {
+    content-align: center middle;
+    height: 7;
+    margin-bottom: 2;
+    color: #c0caf5;
+    text-style: bold;
+}
+
+#home-input-block {
+    background: #1a1b26;
+    border-left: solid #7aa2f7;
+    border-top: solid #24283b;
+    border-bottom: solid #24283b;
+    border-right: solid #24283b;
+    height: 6;
+    padding: 0 1;
+    margin-bottom: 1;
+}
+
+#home-input {
+    background: transparent;
+    border: none;
+    height: 3;
+    padding: 0;
+    color: #c0caf5;
+}
+
+#home-input-meta {
+    layout: horizontal;
+    height: 1;
+    color: #565f89;
+}
+
+#home-input-meta-left {
+    width: 1fr;
+    content-align: left middle;
+}
+
+#home-input-meta-right {
+    width: 1fr;
+    content-align: right middle;
+}
+
+#home-tip {
+    content-align: center middle;
+    height: 2;
+    margin-top: 1;
+    color: #565f89;
+}
+
+/* Workspace / Chat Screen Layout */
+#workspace-grid {
+    layout: grid;
+    grid-size: 2 1;
+    grid-columns: 3fr 1fr;
+}
+
+#chat-container {
+    height: 100%;
+    layout: vertical;
+}
+
+#chat-history {
+    height: 1fr;
+    overflow-y: scroll;
+    padding: 1 2;
+    background: #13141c;
+}
+
+/* Chat Entry Styling without Bubble Borders */
+MessageBubble {
+    margin: 1 0;
+    padding: 0 1;
+    background: transparent;
+    border: none;
+    height: auto;
+}
+
+MessageBubble.user {
+    color: #c0caf5;
+    text-style: bold;
+}
+
+MessageBubble.assistant {
+    color: #a9b1d6;
+}
+
+MessageBubble.system {
+    color: #f7768e;
+    text-style: italic;
+}
+
+TerminalView {
+    background: #101014;
+    color: #c0caf5;
+    border-left: solid #f7768e;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    margin: 1 0;
+    padding: 0 2;
+    height: auto;
+    min-height: 4;
+}
+
+/* Bottom Input Bar in Chat Screen */
+#chat-input-block {
+    background: #13141c;
+    border-top: solid #24283b;
+    height: 6;
+    padding: 1 2 0 2;
+}
+
+#chat-input-box {
+    background: #1a1b26;
+    border-left: solid #7aa2f7;
+    border-top: solid #24283b;
+    border-bottom: solid #24283b;
+    border-right: solid #24283b;
+    height: 3;
+    padding: 0 1;
+}
+
+#chat-input {
+    background: transparent;
+    border: none;
+    height: 3;
+    padding: 0;
+    color: #c0caf5;
+}
+
+#chat-input-meta {
+    layout: horizontal;
+    height: 1;
+    color: #565f89;
+    margin-top: 1;
+}
+
+/* Sidebar Layout */
+#sidebar {
+    background: #161622;
+    border-left: solid #24283b;
+    padding: 2 2;
+    layout: vertical;
+}
+
+.sidebar-section {
+    margin-bottom: 2;
+}
+
+.sidebar-title {
+    color: #565f89;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+.sidebar-value {
+    color: #a9b1d6;
+    margin-left: 2;
+}
+
+#sidebar-footer {
+    dock: bottom;
+    color: #565f89;
+    height: 3;
+}

@@ -1,0 +1,76 @@
+Searched web: "opencode TUI agent"
+Searched web: ""opencode" github go bubble tea"
+Searched web: "open interpreter architecture terminal agent"
+
+To build a terminal-based TUI (Terminal User Interface) coding agent like **OpenCode** or **Open Interpreter**, you will need to implement a modular architecture that combines an interactive terminal frontend, a reasoning/planning agent loop, and a local tool execution engine. 
+
+Here is a breakdown of the key components, technologies, and system requirements needed to build one.
+
+---
+
+### 1. The TUI (Terminal User Interface) Frontend
+The frontend determines how your terminal application handles keyboard inputs, displays styled text, manages tabs/views, and renders animations (like spinners or progress bars). 
+
+Depending on your preferred programming language, here are the standard frameworks to use:
+
+*   **Go (Highly Recommended — used by OpenCode):**
+    *   [Bubble Tea](https://github.com/charmbracelet/bubbletea): A Go framework based on the Elm architecture for handling state and inputs in TUI applications.
+    *   [Lip Gloss](https://github.com/charmbracelet/lipgloss): Used for styling the terminal layout (colors, margins, borders, alignment).
+    *   [Bubbles](https://github.com/charmbracelet/bubbles): Pre-made components like text inputs, viewports, progress bars, and loaders.
+*   **Python:**
+    *   [Textual](https://github.com/Textualize/textual): A powerful, async TUI framework for Python that supports CSS-like layouts, widgets, and dynamic updates.
+    *   [Rich](https://github.com/Textualize/rich): For rendering markdown, code syntax highlighting, tables, and tracebacks directly in the console.
+*   **Rust:**
+    *   [Ratatui](https://github.com/ratatui-org/ratatui): A lightweight, fast, and feature-rich library for building terminal user interfaces in Rust.
+
+---
+
+### 2. The Agent Core & LLM Integration
+This is the "brain" of the application, running a **ReAct (Reasoning and Acting)** loop that takes user prompts, decides which tool to run, inspects the result, and loops until the goal is met.
+
+*   **Model Adapters:** A uniform API interface supporting major cloud models (OpenAI GPT, Anthropic Claude, Google Gemini) and local models (via Ollama or Llama.cpp).
+*   **Streaming Parser:** An event listener to process Server-Sent Events (SSE) from the LLM, allowing you to render the agent's thought process or generated code block in real-time.
+*   **Context & Token Manager:** A system to count tokens and manage context length using strategies like:
+    *   *Sliding windows* (retaining only the most recent message history).
+    *   *Summarization* (condensing long CLI outputs into short paragraphs).
+
+---
+
+### 3. The Execution & Tool Engine
+To allow your agent to actually edit code and test applications, it needs command-line utility tools exposed as LLM tool definitions:
+
+```mermaid
+graph TD
+    User([User Prompt]) --> Agent[Agent Loop]
+    Agent -->|Execute Command| Shell[Shell Execution Runner]
+    Agent -->|Edit Code| FileIO[File System I/O & Diff Engine]
+    Agent -->|Navigate| Workspace[Workspace Context & Grep]
+    Shell -->|Stdout/Stderr| Agent
+    FileIO -->|File Contents| Agent
+    Workspace -->|Search Results| Agent
+```
+
+*   **Persistent Shell Runner:** 
+    *   A wrapper around subprocess management (like Python's `subprocess` or Go's `os/exec`).
+    *   It should spin up a persistent shell process (bash/zsh on macOS/Linux, PowerShell on Windows) so environment variables and directories are preserved between commands.
+    *   Must cleanly capture stdout, stderr, and support process termination (such as when the user hits `Ctrl+C`).
+*   **Granular File I/O & Diff Engine:**
+    *   Instead of replacing entire files, implement structural editing. 
+    *   The agent should use tools to view specific line ranges, find matching text blocks, and apply changes using a search-and-replace mechanism or unified diff patches.
+*   **Security & Safety Approvals:**
+    *   An interactive prompt modal r block that halts execution and asks the user: `Run command? [y/n]` or `Apply file changes? [y/n]` before executing any potentially destructive actions.
+
+---
+
+### 4. Workspace & Context Indexing (Semantic Coding)
+For large codebases, you cannot feed all source files into the LLM context. You need tools to help the model find what it needs:
+
+*   **Evolutionary Code Indexing (Tree-sitter):** Parses project files into Abstract Syntax Trees (AST) to index class names, functions, import trees, and structures.
+*   **Local Vector DB:** Uses a fast, embedded vector store (like SQLite-Vec or ChromaDB) to store embeddings of code blocks, enabling semantic code search.
+*   **LSP Client Integration:** Optionally hooks into Language Server Protocols (`gopls`, `pyright`, `tsserver`) to fetch diagnostic errors, definition locations, and linting warnings to verify if the code compiled successfully.
+
+---
+
+> [!TIP]
+> **Getting Started Prototype:**
+> If you want to start building a prototype quickly, **Python + Textual** is the fastest path due to python-rich libraries like `openai`, `anthropic`, and `google-generativeai`. If you prefer a compile-once-deploy-anywhere binary, **Go + Bubble Tea** is the superior production-grade stack (which is why OpenCode chose it).

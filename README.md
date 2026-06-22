@@ -2,6 +2,17 @@
 
 A professional terminal-based coding assistant and developer agent built using Python and the **Textual** TUI framework. It implements a ReAct loop to interactively run CLI commands, search workspaces, and edit files.
 
+1) 
+
+
+<img width="1851" height="1035" alt="1 (Edit)" src="https://github.com/user-attachments/assets/5efe5d4e-0751-45bf-b1eb-2fbc990e55e6" />
+
+2) 
+
+<img width="1920" height="1080" alt="2" src="https://github.com/user-attachments/assets/c77d7931-4496-4a7d-93e8-563e8d9f2507" />
+
+
+
 ## Features (Proposed)
 
 *   **Interactive TUI Interface:** Formatted chat history, markdown rendering, streaming outputs, and live subprocess terminal viewer.
